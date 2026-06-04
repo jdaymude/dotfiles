@@ -375,6 +375,7 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal" { spawn "kitty"; }
     Mod+C hotkey-overlay-title="Open Clipboard" { spawn-sh "qs -c noctalia-shell ipc call launcher clipboard"; }
     Mod+E hotkey-overlay-title="Open Emoji Menu" { spawn-sh "qs -c noctalia-shell ipc call launcher emoji"; }
+    Mod+U hotkey-overlay-title="Open Unicode Menu" { spawn-sh "qs -c noctalia-shell ipc call plugin:unicode toggle"; }
     Mod+S hotkey-overlay-title="Open Settings" { spawn-sh "qs -c noctalia-shell ipc call settings toggle"; }
     XF86Tools { spawn-sh "qs -c noctalia-shell ipc call settings toggle"; }
 
