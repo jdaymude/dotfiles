@@ -17,6 +17,7 @@ return {
             "ruff",           -- Python (linting and formatting)
             "rust_analyzer",  -- Rust
             "texlab",         -- LaTeX
+            "ts_ls",          -- TypeScript/JavaScript
             "ty",             -- Python (type checking)
         },
     },
