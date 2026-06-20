@@ -74,10 +74,8 @@ input {
 
 // You can configure outputs by their name, which you can find
 // by running `niri msg outputs` while inside a niri instance.
-// The built-in laptop monitor is usually called "eDP-1".
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Outputs
-// Remember to uncomment the node by removing "/-"!
 
 // Framework 16 built-in display.
 output "BOE NE160QDM-NZ6 Unknown" {
@@ -89,12 +87,20 @@ output "BOE NE160QDM-NZ6 Unknown" {
     focus-at-startup
 }
 
-// Center monitor at home.
-output "HP Inc. HP VH240a 6CM72902K2" {
-    mode "1920x1080@60.000"
-    scale 1
+// Left monitor at home.
+output "Dell Inc. DELL S2725QS DG9QT84" {
+    mode "3840x2160@59.997"
+    scale 1.5
     transform "normal"
-    position x=-1920 y=0
+    position x=-5120 y=-150
+}
+
+// Center monitor at home.
+output "Dell Inc. DELL U2725QE 3FBPNF4" {
+    mode "3840x2160@59.997"
+    scale 1.5
+    transform "normal"
+    position x=-2560 y=-150
 }
 
 // Left/center monitor in Josh's Biodesign office.
