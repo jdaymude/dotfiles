@@ -106,7 +106,7 @@ output "Dell Inc. DELL U2725QE 3FBPNF4" {
 // Left/center monitor in Josh's Biodesign office.
 output "Dell Inc. DELL U2720Q 1CR03H3" {
     mode "3840x2160@59.997"
-    scale 1.7
+    scale 1.5
     transform "normal"
     position x=1707 y=0
 }
@@ -114,7 +114,7 @@ output "Dell Inc. DELL U2720Q 1CR03H3" {
 // Right monitor in Josh's Biodesign office.
 output "Dell Inc. DELL U2720Q 75Q03H3" {
     mode "3840x2160@59.997"
-    scale 1.7
+    scale 1.5
     transform "normal"
     position x=3966 y=0
 }
@@ -280,8 +280,8 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-// Start the noctalia-shell.
-spawn-sh-at-startup "qs -c noctalia-shell"
+// Start noctalia.
+spawn-at-startup "noctalia"
 
 hotkey-overlay {
     // Disable the "Important Hotkeys" pop-up at startup.
@@ -323,6 +323,31 @@ animations {
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Window-Rules
 
+// Enable rounded corners for all windows.
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+// Set the overview wallpaper to match the usual wallpaper.
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}
+
+// Allow notification actions and window activation from Noctalia.
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+
+// Open Noctalia settings in a centered floating window.
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
 // Open the Firefox picture-in-picture player as floating by default.
 window-rule {
     // This app-id regular expression will work for both:
@@ -344,23 +369,6 @@ window-rule {
     // block-out-from "screencast"
 }
 
-// Enable rounded corners for all windows.
-window-rule {
-    geometry-corner-radius 10
-    clip-to-geometry true
-}
-
-// Set the overview wallpaper to match the usual wallpaper.
-layer-rule {
-    match namespace="^noctalia-overview*"
-    place-within-backdrop true
-}
-
-// Allow notification actions and window activation from Noctalia.
-debug {
-    honor-xdg-activation-with-invalid-serial
-}
-
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
@@ -377,30 +385,32 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Core launchers/quick accesses in Noctalia.
-    Mod+Space hotkey-overlay-title="Run an Application" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
+    Mod+Space hotkey-overlay-title="Run an Application" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+T hotkey-overlay-title="Open a Terminal" { spawn "kitty"; }
-    Mod+C hotkey-overlay-title="Open Clipboard" { spawn-sh "qs -c noctalia-shell ipc call launcher clipboard"; }
-    Mod+E hotkey-overlay-title="Open Emoji Menu" { spawn-sh "qs -c noctalia-shell ipc call launcher emoji"; }
-    Mod+U hotkey-overlay-title="Open Unicode Menu" { spawn-sh "qs -c noctalia-shell ipc call plugin:unicode toggle"; }
-    Mod+S hotkey-overlay-title="Open Settings" { spawn-sh "qs -c noctalia-shell ipc call settings toggle"; }
-    XF86Tools { spawn-sh "qs -c noctalia-shell ipc call settings toggle"; }
+    Mod+C hotkey-overlay-title="Open Clipboard" { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Mod+E hotkey-overlay-title="Open Emoji Menu" { spawn-sh "noctalia msg panel-toggle launcher /emo"; }
+    // Unicode plugin is not supported in Noctalia v5 yet.
+    // Mod+U hotkey-overlay-title="Open Unicode Menu" { spawn-sh "noctalia msg plugin plugin:unicode toggle"; }
+    Mod+S hotkey-overlay-title="Open Settings" { spawn-sh "noctalia msg settings-toggle"; }
+    XF86Tools { spawn-sh "noctalia msg settings-toggle"; }
 
-    Super+L hotkey-overlay-title="Lock & Suspend" { spawn-sh "qs -c noctalia-shell ipc call sessionMenu lockAndSuspend"; }
+    // Manually lock the session and suspend the machine on lock.
+    Super+L hotkey-overlay-title="Lock & Suspend" { spawn-sh "noctalia msg session lock-and-suspend"; }
 
     // Volume management using Noctalia, enabled even when the session is locked.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume increase"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume decrease"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume muteOutput"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
 
     // Media controls using Noctalia, enabled even when the session is locked.
-    XF86AudioPlay  allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call media playPause"; }
-    XF86AudioPause allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call media playPause"; }
-    XF86AudioPrev  allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call media previous"; }
-    XF86AudioNext  allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call media next"; }
+    XF86AudioPlay  allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPause allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPrev  allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
+    XF86AudioNext  allow-when-locked=true { spawn-sh "noctalia msg media next"; }
 
     // Display brightness controls using Noctalia, enabled even when the session is locked.
-    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call brightness increase"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call brightness decrease"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
